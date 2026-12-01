@@ -30,10 +30,11 @@ FAQ = [
   ("Do you do headlights and engine bays?", "Yes. Headlight restoration and engine bay cleaning are add-ons to Renewal and Revival, and both are already included in Restoration. Light scratches and swirls are handled by the paint correction in Restoration."),
  ]),
  ("Payment", [
-  ("How do I pay?", "By card on our secure Stripe checkout when you book. You get an email receipt right away."),
+  ("How do I pay?", "When you book, you pay a refundable $50 deposit by card on our secure Stripe checkout. The remaining balance is charged to the same card after your service. You get an email receipt for each payment."),
   ("Do you take cash, Zelle or Apple Pay?", "Apple Pay and Google Pay work at card checkout on supported devices. For anything else, text us."),
-  ("Do I pay before or after?", "Online bookings are paid at checkout. Dealers and brokers are invoiced per vehicle."),
-  ("Can I get a refund?", "If we cancel or cannot do the job, you are refunded in full. If you are unhappy with the result, see our redo policy below."),
+  ("Do I pay before or after?", "Both. You pay a $50 deposit when you book and the rest after your service. The Monthly Maintenance Plan has no deposit: you pay for your Revival when you sign up, and the plan starts 30 days later. Dealers and brokers are invoiced per vehicle."),
+  ("What is the deposit and is it refundable?", "The deposit is a flat $50 and it holds your appointment. It is refundable. It is applied to your total, so after your service we only charge the remaining balance."),
+  ("Can I get a refund?", "Your deposit is refundable. If we cancel or cannot do the job, you are refunded in full. If you are unhappy with the result, see our redo policy below."),
  ]),
  ("Satisfaction & protection", [
   ("What if I'm not happy?", "Tell us within 48 hours and we will come back and fix it at no charge. If it still is not right, we will make it right."),  # default

@@ -78,16 +78,36 @@ function buildSession(b, env, split = true) {
   if (mode === "payment") f.set("invoice_creation[enabled]", "true");
   if (env.STRIPE_TAX_ENABLED === "true") f.set("automatic_tax[enabled]", "true");
   let i = 0;
-  const addLine = (name, dollars, isRecurring) => {
+  const addLine = (name, dollars, isRecurring, desc) => {
     const p = `line_items[${i++}]`;
     f.set(`${p}[quantity]`, "1");
     f.set(`${p}[price_data][currency]`, "usd");
     f.set(`${p}[price_data][unit_amount]`, String(Math.round(dollars * 100)));
     f.set(`${p}[price_data][product_data][name]`, name);
+    if (desc) f.set(`${p}[price_data][product_data][description]`, desc.slice(0, 500));
     f.set(`${p}[price_data][product_data][tax_code]`, "txcd_20030000");
     if (isRecurring) f.set(`${p}[price_data][recurring][interval]`, "month");
   };
-  oneTime.forEach(([n, d]) => addLine(n, d, false));
+  let charged = oneTime; // what the customer pays today
+  if (mode === "payment" && P.deposit) {
+    // Refundable flat deposit now, balance charged to the saved card after the service.
+    const totalCents = oneTime.reduce((t, [, d]) => t + Math.round(d * 100), 0);
+    const depositCents = Math.min(Math.round(P.deposit * 100), totalCents);
+    const balanceCents = totalCents - depositCents;
+    const money = (c) => "$" + (c / 100).toFixed(2).replace(/\.00$/, "");
+    const what = oneTime.map(([n]) => n).join("; ");
+    meta.job_total_cents = String(totalCents);
+    meta.deposit_cents = String(depositCents);
+    meta.balance_cents = String(balanceCents);
+    meta.job_items = what.slice(0, 480);
+    charged = [[`${money(depositCents)} deposit - ${oneTime[0][0]}`, depositCents / 100,
+      `Deposit toward your ${money(totalCents)} service. Remaining ${money(balanceCents)} is charged after your service. Deposit is refundable. Includes: ${what}`]];
+    f.set("customer_creation", "always");
+    f.set("payment_intent_data[setup_future_usage]", "off_session");
+    f.set("custom_text[submit][message]",
+      `Today you pay a ${money(depositCents)} deposit. The remaining ${money(balanceCents)} is charged to this card after your service. Your deposit is refundable.`);
+  }
+  charged.forEach(([n, d, desc]) => addLine(n, d, false, desc));
   recurring.forEach(([n, d]) => addLine(n, d, true));
   if (trialDays) f.set("subscription_data[trial_period_days]", String(trialDays));
   // Split the payment with the detailer for this city (Stripe Connect destination charge)
@@ -101,13 +121,14 @@ function buildSession(b, env, split = true) {
       f.set("subscription_data[transfer_data][destination]", detailer);
       f.set("subscription_data[transfer_data][amount_percent]", String(pct));
     } else {
-      const subtotalCents = oneTime.reduce((t, [, d]) => t + Math.round(d * 100), 0);
+      const subtotalCents = charged.reduce((t, [, d]) => t + Math.round(d * 100), 0);
       f.set("payment_intent_data[transfer_data][destination]", detailer);
       f.set("payment_intent_data[transfer_data][amount]", String(Math.round((subtotalCents * pct) / 100)));
     }
   }
   for (const [k, v] of Object.entries(meta)) {
     f.set(`metadata[${k}]`, v);
+    if (mode === "payment") f.set(`payment_intent_data[metadata][${k}]`, v);
     if (mode === "subscription") f.set(`subscription_data[metadata][${k}]`, v);
   }
   return f;

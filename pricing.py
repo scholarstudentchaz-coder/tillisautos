@@ -38,6 +38,10 @@ ADDONS = {
     "engine": {"name": "Engine bay cleaning", "price": 75},
     "pethair": {"name": "Heavy pet hair removal", "price": 60},
 }
+# One-time packages are booked with a refundable FLAT deposit (dollars); the balance is charged after the service.
+# (The monthly plan has no deposit.)
+DEPOSIT_DOLLARS = 50
+
 PREMIUM_INCLUDES = {"headlight", "engine"}  # already part of Restoration, not sold again with it
 
 DEALER_PACKAGES = {  # per vehicle, invoiced
@@ -108,4 +112,4 @@ def quote(pkg, vehicle, condition, addons):
 
 def public_data():
     return {"vehicles": VEHICLES, "conditions": CONDITIONS, "packages": PACKAGES, "addons": ADDONS,
-            "premium_includes": sorted(PREMIUM_INCLUDES), "membership": MEMBERSHIP}
+            "premium_includes": sorted(PREMIUM_INCLUDES), "membership": MEMBERSHIP, "deposit": DEPOSIT_DOLLARS}

@@ -25,7 +25,7 @@
 <p class="note" style="margin-top:10px">Questions? <a data-track="text_tap" href="{{ biz.sms }}">Text {{ biz.phone }}</a> to book instead.</p></div></aside></div></form></div></main>
 <script>
 const D={{ data|tojson }},f=document.getElementById('f');
-const r5=x=>Math.round(x/5)*5,$=n=>'$'+n.toLocaleString();
+const r5=x=>Math.round(x/5)*5,$=n=>'$'+n.toLocaleString(),$m=n=>'$'+(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:Number.isInteger(Math.round(n*100)/100)?0:2,maximumFractionDigits:2});
 const val=n=>(f.querySelector(`[name=${n}]:checked`)||{}).value;
 const revivalPrice=(v,c)=>r5(D.packages[D.membership.requires].prices[v]*D.conditions[c].mult);
 function calc(){const v=val('vehicle'),c=val('condition'),p=val('package');let lines=[],tot=0;const note=document.getElementById('plannote');note.style.display='none';
@@ -37,9 +37,10 @@ function calc(){const v=val('vehicle'),c=val('condition'),p=val('package');let l
    note.innerHTML=`Then <b>${$(D.membership.prices[v])}/month</b> (${D.membership.discount_pct}% off) starting about ${d}, until you cancel.`;note.style.display='block'}
   else{lines.push([D.packages[p].name,r5(D.packages[p].prices[v]*D.conditions[c].mult)]);
   f.querySelectorAll('[name=addon]:checked').forEach(a=>lines.push([D.addons[a.value].name,D.addons[a.value].price]))}}
- if(p!=='plan')lines.forEach(l=>tot+=l[1]);
+ if(p!=='plan'&&lines.length){let full=0;lines.forEach(l=>full+=l[1]);const dep=Math.min(D.deposit,full);tot=dep;label='Due today ('+$m(dep)+' deposit)';
+   note.innerHTML=`Job total <b>${$(full)}</b>. The remaining <b>${$m(full-dep)}</b> is charged to your card after your service. <b>Your deposit is refundable.</b>`;note.style.display='block'}
  document.getElementById('lines').innerHTML=lines.length?lines.map(l=>`<div class="row"><span>${l[0]}</span><span>${$(l[1])}</span></div>`).join(''):'Choose a vehicle and package.';
- document.getElementById('totLabel').textContent=label;document.getElementById('tot').textContent=$(tot);document.getElementById('go').disabled=!(v&&p)}
+ document.getElementById('totLabel').textContent=label;document.getElementById('tot').textContent=$m(tot);document.getElementById('go').disabled=!(v&&p)}
 f.addEventListener('change',calc);
 const CHECKOUT={{ cfg.checkout_url|tojson }};
 document.getElementById('go').onclick=async()=>{const err=document.getElementById('err'),go=document.getElementById('go');err.style.display='none';
