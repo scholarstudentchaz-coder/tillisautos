@@ -26,7 +26,7 @@ FAQ = [
   ("What is paint correction?", "A machine polish that removes light swirls, haze and oxidation so your paint looks deeper and glossier. It is part of our Restoration package. It cannot fix deep scratches that go through the clear coat."),
   ("What is ceramic coating and how long does it last?", "Our Restoration package includes a 3-year ceramic coating. It is a liquid layer that bonds to your paint for strong gloss, water beading and easier cleaning. How long it lasts in real life also depends on how you care for the car, and we will send aftercare instructions."),
   ("Is there a cure time after ceramic coating?", "Yes. Keep the car dry for the first 24 hours if you can, and wait about a week before washing. We will send aftercare instructions."),
-  ("Can you remove stains, odors and pet hair?", "Most stains, sand and pet hair come out. Select 'very dirty' and add pet hair removal if needed. Strong odors like smoke can often be reduced; we will be honest if something will not fully come out."),
+  ("Can you remove stains, odors and pet hair?", "Most stains, sand and pet hair come out. Heavy pet hair removal is included in our Restoration package, and it is an add-on for Renewal and Revival. Select 'very dirty' if your car has deep stains. Strong odors like smoke can often be reduced; we will be honest if something will not fully come out."),
   ("Do you do headlights and engine bays?", "Yes. Headlight restoration and engine bay cleaning are add-ons to Renewal and Revival, and both are already included in Restoration. Light scratches and swirls are handled by the paint correction in Restoration."),
  ]),
  ("Payment", [

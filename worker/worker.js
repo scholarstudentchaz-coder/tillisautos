@@ -71,7 +71,8 @@ const PRICING = {
     "Paint correction (one-step polish)",
     "3-year ceramic coating",
     "Headlight clean-up",
-    "Engine bay cleaned and dressed"
+    "Engine bay cleaned and dressed",
+    "Heavy pet hair removal"
    ],
    "prices": {
     "car": 800,
@@ -98,7 +99,8 @@ const PRICING = {
  },
  "premium_includes": [
   "engine",
-  "headlight"
+  "headlight",
+  "pethair"
  ],
  "membership": {
   "name": "Monthly Maintenance Plan",

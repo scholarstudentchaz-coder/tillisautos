@@ -28,7 +28,7 @@ PACKAGES = {  # individuals
     },
     "premium": {
         "name": "Restoration", "tag": "Maximum protection",
-        "includes": ["Everything in Revival", "Paint correction (one-step polish)", "3-year ceramic coating", "Headlight clean-up", "Engine bay cleaned and dressed"],
+        "includes": ["Everything in Revival", "Paint correction (one-step polish)", "3-year ceramic coating", "Headlight clean-up", "Engine bay cleaned and dressed", "Heavy pet hair removal"],
         "prices": {"car": 800, "small_suv": 870, "truck": 910, "large_suv": 1010}, "time": "1 day",
     },
 }
@@ -42,7 +42,7 @@ ADDONS = {
 # (The monthly plan has no deposit.)
 DEPOSIT_DOLLARS = 50
 
-PREMIUM_INCLUDES = {"headlight", "engine"}  # already part of Restoration, not sold again with it
+PREMIUM_INCLUDES = {"headlight", "engine", "pethair"}  # already part of Restoration, not sold again with it
 
 DEALER_PACKAGES = {  # per vehicle, invoiced
     "lot": {"name": "Lot Ready", "tag": "Fast turnaround",
