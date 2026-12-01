@@ -19,7 +19,7 @@
 <div style="overflow-x:auto"><table class="cmp"><tr><th>Package (lightly dirty)</th>{% for v in vehicles.values() %}<th>{{ v }}</th>{% endfor %}</tr>
 {% for p in packages.values() %}<tr><td>{{ p.name }}</td>{% for k in vehicles %}<td>${{ p.prices[k] }}</td>{% endfor %}</tr>{% endfor %}
 <tr><td>Monthly plan (per month)</td>{% for k in vehicles %}<td>${{ membership.prices[k] }}</td>{% endfor %}</tr></table></div>
-<div class="card" style="margin-top:28px"><h3>Monthly Maintenance Plan: save {{ membership.discount_pct }}%</h3><p class="muted">Keep your car looking its best with two maintenance details every month. <b>Every plan starts with a Revival</b> to bring your car up to a clean baseline, then your monthly plan begins {{ membership.trial_days }} days later.</p></div>
+<div class="card" style="margin-top:28px"><h3>Monthly Maintenance Plan: save {{ membership.discount_pct }}%</h3><p class="muted">Keep your car looking its best with two maintenance details every month. <b>Every plan starts with a Revival</b> to bring your car up to a clean baseline. You pay for your Revival when you sign up, and your first monthly payment is {{ membership.trial_days }} days later. Checkout may say "{{ membership.trial_days }} days free": that only means your first monthly payment is delayed, and your Revival is not free.</p></div>
 <div class="cta"><h2>Know what you need?</h2><a class="btn" data-track="book_tap" href="/book">Book &amp; pay online</a> <a class="btn ghost" href="/faq">Read the FAQ</a></div>
 </main>
 <script>

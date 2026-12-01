@@ -10,7 +10,7 @@
 <p class="note">Please choose honestly. If your vehicle is dirtier than selected, we will show you and offer to adjust to the right level before we start.</p>
 <h2 style="margin-top:32px">3. Package</h2>
 {% for k,p in data.packages.items() %}<label class="opt"><input type="radio" name="package" value="{{ k }}"><span><b>{{ p.name }}</b> <span class="muted">· {{ p.time }}</span><br><span class="muted">{{ p.includes|join(' · ') }}</span></span><span class="p" data-p="{{ k }}"></span></label>{% endfor %}
-<label class="opt"><input type="radio" name="package" value="plan"><span><b>{{ data.membership.name }}</b> <span class="muted">· {{ data.membership.discount_pct }}% off, monthly</span><br><span class="muted">{{ data.membership.includes|join(' · ') }}</span><br><b style="color:var(--navy)">Starts with a Revival.</b> <span class="muted">You pay for your Revival today, and your monthly plan begins {{ data.membership.trial_days }} days later.</span></span><span class="p" data-p="plan"></span></label>
+<label class="opt"><input type="radio" name="package" value="plan"><span><b>{{ data.membership.name }}</b> <span class="muted">· {{ data.membership.discount_pct }}% off, monthly</span><br><span class="muted">{{ data.membership.includes|join(' · ') }}</span><br><b style="color:var(--navy)">Starts with a Revival.</b> <span class="muted">You pay for your Revival today. Your first monthly payment is {{ data.membership.trial_days }} days later. (Checkout may show "{{ data.membership.trial_days }} days free": that only means your first monthly payment is delayed. Your Revival is not free.)</span></span><span class="p" data-p="plan"></span></label>
 <div id="addons"><h2 style="margin-top:32px">4. Add-ons (optional)</h2>
 {% for k,a in data.addons.items() %}<label class="opt" data-a="{{ k }}"><input type="checkbox" name="addon" value="{{ k }}"><span>{{ a.name }}</span><span class="p">${{ a.price }}</span></label>{% endfor %}</div>
 <h2 style="margin-top:32px">5. Where and when</h2>
@@ -34,7 +34,7 @@ function calc(){const v=val('vehicle'),c=val('condition'),p=val('package');let l
  let label='Total';
  if(v&&p){if(p==='plan'){const rv=revivalPrice(v,c);lines.push([D.packages[D.membership.requires].name+' (required first)',rv]);tot=rv;label='Due today';
    const d=new Date(Date.now()+D.membership.trial_days*864e5).toLocaleDateString(undefined,{month:'long',day:'numeric'});
-   note.innerHTML=`Then <b>${$(D.membership.prices[v])}/month</b> (${D.membership.discount_pct}% off) starting about ${d}, until you cancel.`;note.style.display='block'}
+   note.innerHTML=`Your first monthly payment of <b>${$(D.membership.prices[v])}</b> (${D.membership.discount_pct}% off) is about ${d}, then every month until you cancel. Checkout may say "${D.membership.trial_days} days free": that just means the monthly plan starts later. Your Revival today is not free.`;note.style.display='block'}
   else{lines.push([D.packages[p].name,r5(D.packages[p].prices[v]*D.conditions[c].mult)]);
   f.querySelectorAll('[name=addon]:checked').forEach(a=>lines.push([D.addons[a.value].name,D.addons[a.value].price]))}}
  if(p!=='plan'&&lines.length){let full=0;lines.forEach(l=>full+=l[1]);const dep=Math.min(D.deposit,full);tot=dep;label='Due today ('+$m(dep)+' deposit)';

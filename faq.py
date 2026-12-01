@@ -32,7 +32,7 @@ FAQ = [
  ("Payment", [
   ("How do I pay?", "When you book, you pay a refundable $50 deposit by card on our secure Stripe checkout. The remaining balance is charged to the same card after your service. You get an email receipt for each payment."),
   ("Do you take cash, Zelle or Apple Pay?", "Apple Pay and Google Pay work at card checkout on supported devices. For anything else, text us."),
-  ("Do I pay before or after?", "Both. You pay a $50 deposit when you book and the rest after your service. The Monthly Maintenance Plan has no deposit: you pay for your Revival when you sign up, and the plan starts 30 days later. Dealers and brokers are invoiced per vehicle."),
+  ("Do I pay before or after?", "Both. You pay a $50 deposit when you book and the rest after your service. The Monthly Maintenance Plan has no deposit: you pay for your Revival when you sign up, and your first monthly payment is 30 days later. Dealers and brokers are invoiced per vehicle."),
   ("What is the deposit and is it refundable?", "The deposit is a flat $50 and it holds your appointment. It is refundable. It is applied to your total, so after your service we only charge the remaining balance."),
   ("Can I get a refund?", "Your deposit is refundable. If we cancel or cannot do the job, you are refunded in full. If you are unhappy with the result, see our redo policy below."),
  ]),
@@ -49,7 +49,7 @@ FAQ = [
   ("Do you offer volume pricing?", "Yes. If you have 10 or more cars a month, contact us for a recurring rate."),
   ("Do you clean Turo and rental cars?", "Yes. Our Renewal between-trip clean is $90 per car, or $80 per car for 5 or more cars. Our Revival is available for a deeper reset. See our Turo and rideshare page."),
   ("Do you offer a monthly plan?", "Yes: two maintenance details a month for a flat monthly price, priced by vehicle size, with 5% off for individuals. Cancel any time."),
-  ("Why does the monthly plan start with a Revival?", "A Revival gives your car a clean starting point, so each maintenance visit keeps it that way instead of fighting built-up dirt. You pay for your Revival when you sign up, and your monthly plan begins 30 days later."),
+  ("Why does the monthly plan start with a Revival?", "A Revival gives your car a clean starting point, so each maintenance visit keeps it that way instead of fighting built-up dirt. You pay for your Revival when you sign up, and your first monthly payment is 30 days later. Stripe's checkout may show '30 days free': that only means your first monthly payment is delayed. Your Revival is not free."),
  ]),
  ("After your detail", [
   ("How do I keep it looking good?", "Use the two-bucket wash method, avoid automatic brush washes, and keep a microfiber towel handy for bird droppings. Ask about our Monthly Maintenance Plan."),

@@ -110,6 +110,11 @@ function buildSession(b, env, split = true) {
   charged.forEach(([n, d, desc]) => addLine(n, d, false, desc));
   recurring.forEach(([n, d]) => addLine(n, d, true));
   if (trialDays) f.set("subscription_data[trial_period_days]", String(trialDays));
+  if (mode === "subscription") {
+    const revName = P.packages[P.membership.requires].name;
+    f.set("custom_text[submit][message]",
+      `Today you pay for your ${revName}. Your ${P.membership.name} then starts ${trialDays} days later at $${recurring[0][1]}/month. "${trialDays} days free" above only means your first monthly payment is delayed. Your ${revName} is not free.`);
+  }
   // Split the payment with the detailer for this city (Stripe Connect destination charge)
   const wanted = detailerFor(meta.city, env);
   const detailer = split ? wanted : null;
