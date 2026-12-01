@@ -74,10 +74,10 @@ const PRICING = {
     "Engine bay cleaned and dressed"
    ],
    "prices": {
-    "car": 695,
-    "small_suv": 765,
-    "truck": 805,
-    "large_suv": 905
+    "car": 800,
+    "small_suv": 870,
+    "truck": 910,
+    "large_suv": 1010
    },
    "time": "1 day"
   }
