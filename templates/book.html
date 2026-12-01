@@ -15,7 +15,8 @@
 {% for k,a in data.addons.items() %}<label class="opt" data-a="{{ k }}"><input type="checkbox" name="addon" value="{{ k }}"><span>{{ a.name }}</span><span class="p">${{ a.price }}</span></label>{% endfor %}</div>
 <h2 style="margin-top:32px">5. Where and when</h2>
 <div class="fgrid"><div><label>City</label><select name="city" required><option value="">Choose...</option>{% for c in cities %}<option>{{ c }}</option>{% endfor %}<option>Other (we will confirm)</option></select></div>
-<div class="addr-wrap"><label>Street address</label><input type="text" name="address" id="address" required autocomplete="street-address" placeholder="Start typing your address"><ul class="addr-list" id="addrList"></ul></div><div><label>Preferred date or time</label><input type="text" name="date" placeholder="e.g. Saturday morning"></div></div>
+<div class="addr-wrap"><label>Street address</label><input type="text" name="address" id="address" required autocomplete="street-address" placeholder="Start typing your address"><ul class="addr-list" id="addrList"></ul></div><div><label>Preferred date or time</label><input type="text" name="date" placeholder="e.g. Saturday morning"></div>
+<div><label>Mobile phone</label><input type="tel" name="phone" required autocomplete="tel" placeholder="(310) 555-0123"></div></div>
 <label style="display:block;margin:14px 0 4px;font-weight:600">Vehicle year/make/model and notes</label><textarea name="notes" rows="3" placeholder="2019 Honda CR-V, gate code, pet hair, etc."></textarea>
 <label class="ack"><input type="checkbox" name="ack" required><span>I chose my vehicle size and how dirty it is as accurately as I could. If it is dirtier than selected, I understand the price may be adjusted to the right level, and I can approve that or reschedule before work begins.</span></label>
 </div>
@@ -48,7 +49,7 @@ document.getElementById('go').onclick=async()=>{const err=document.getElementByI
  if(!CHECKOUT){err.textContent='Online booking is not available yet. Please call or text {{ biz.phone }} to book.';err.style.display='block';window.scrollTo(0,0);return}
  go.disabled=true;go.textContent='Opening secure checkout...';
  const body={embedded:true,vehicle:val('vehicle'),condition:val('condition'),package:val('package'),addons:[...f.querySelectorAll('[name=addon]:checked')].map(a=>a.value),
-  city:f.city.value,address:f.address.value,date:f.date.value,notes:f.notes.value};
+  city:f.city.value,address:f.address.value,date:f.date.value,phone:f.phone.value,notes:f.notes.value};
  try{const r=await fetch(CHECKOUT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||'failed');
   let ok=false;try{ok=await embed(j)}catch(_){ok=false}
   if(!ok){body.embedded=false;const r2=await fetch(CHECKOUT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j2=await r2.json();if(!j2.url)throw new Error('failed');location.href=j2.url}

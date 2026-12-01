@@ -100,12 +100,15 @@ function buildSession(b, env, split = true) {
     meta.deposit_cents = String(depositCents);
     meta.balance_cents = String(balanceCents);
     meta.job_items = what.slice(0, 480);
+    meta.phone = String(b.phone || "").slice(0, 30);
+    meta.booked_at = new Date().toISOString();
     charged = [[`${money(depositCents)} deposit - ${oneTime[0][0]}`, depositCents / 100,
       `Deposit toward your ${money(totalCents)} service. Remaining ${money(balanceCents)} is charged after your service. Deposit is refundable. Includes: ${what}`]];
     f.set("customer_creation", "always");
     f.set("payment_intent_data[setup_future_usage]", "off_session");
+    f.set("payment_method_types[0]", "card");
     f.set("custom_text[submit][message]",
-      `Today you pay a ${money(depositCents)} deposit. The remaining ${money(balanceCents)} is charged to this card after your service. Your deposit is refundable.`);
+      `Today you pay a ${money(depositCents)} deposit. Your card will be saved, and the remaining ${money(balanceCents)} will be charged to it after your service. Your deposit is refundable.`);
   }
   charged.forEach(([n, d, desc]) => addLine(n, d, false, desc));
   recurring.forEach(([n, d]) => addLine(n, d, true));
