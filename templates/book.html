@@ -30,7 +30,7 @@ const val=n=>(f.querySelector(`[name=${n}]:checked`)||{}).value;
 const revivalPrice=(v,c)=>r5(D.packages[D.membership.requires].prices[v]*D.conditions[c].mult);
 function calc(){const v=val('vehicle'),c=val('condition'),p=val('package');let lines=[],tot=0;const note=document.getElementById('plannote');note.style.display='none';
  document.querySelectorAll('[data-p]').forEach(e=>{const k=e.dataset.p;e.textContent=v?(k==='plan'?$(D.membership.prices[v])+'/mo':$(r5(D.packages[k].prices[v]*D.conditions[c].mult))):'pick vehicle'});
- document.querySelectorAll('[data-a]').forEach(l=>{const off=p==='premium'&&D.premium_includes.includes(l.dataset.a);l.classList.toggle('off',off||p==='plan');if(off||p==='plan')l.querySelector('input').checked=false});
+ document.querySelectorAll('[data-a]').forEach(l=>{const off=(D.included_addons[p]||[]).includes(l.dataset.a);l.classList.toggle('off',off||p==='plan');if(off||p==='plan')l.querySelector('input').checked=false});
  let label='Total';
  if(v&&p){if(p==='plan'){const rv=revivalPrice(v,c);lines.push([D.packages[D.membership.requires].name+' (required first)',rv]);tot=rv;label='Due today';
    const d=new Date(Date.now()+D.membership.trial_days*864e5).toLocaleDateString(undefined,{month:'long',day:'numeric'});

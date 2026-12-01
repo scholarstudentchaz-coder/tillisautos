@@ -23,7 +23,7 @@ PACKAGES = {  # individuals
     },
     "full": {
         "name": "Revival", "tag": "Most popular", "popular": True,
-        "includes": ["Everything in Renewal", "Wax or sealant", "Deep interior clean (carpets, seats, vents, crevices)", "Leather or vinyl conditioned", "Tire shine and trim dressing"],
+        "includes": ["Everything in Renewal", "Wax or sealant", "Deep interior clean (carpets, seats, vents, crevices)", "Leather or vinyl conditioned", "Tire shine and trim dressing", "Heavy pet hair removal"],
         "prices": {"car": 250, "small_suv": 280, "truck": 300, "large_suv": 350}, "time": "about 3 to 4 hrs",
     },
     "premium": {
@@ -42,7 +42,12 @@ ADDONS = {
 # (The monthly plan has no deposit.)
 DEPOSIT_DOLLARS = 50
 
-PREMIUM_INCLUDES = {"headlight", "engine", "pethair"}  # already part of Restoration, not sold again with it
+# Add-ons already part of a package are not sold again with it.
+# (Restoration includes everything in Revival, so it includes heavy pet hair removal too.)
+INCLUDED_ADDONS = {
+    "full": {"pethair"},
+    "premium": {"headlight", "engine", "pethair"},
+}
 
 DEALER_PACKAGES = {  # per vehicle, invoiced
     "lot": {"name": "Lot Ready", "tag": "Fast turnaround",
@@ -105,11 +110,11 @@ def quote(pkg, vehicle, condition, addons):
     p = package_price(pkg, vehicle, condition)
     lines.append((f"{PACKAGES[pkg]['name']} - {VEHICLES[vehicle]} ({CONDITIONS[condition]['label'].lower()})", p))
     for a in addons:
-        if a in ADDONS and not (pkg == "premium" and a in PREMIUM_INCLUDES):
+        if a in ADDONS and a not in INCLUDED_ADDONS.get(pkg, set()):
             lines.append((ADDONS[a]["name"], ADDONS[a]["price"]))
     return lines
 
 
 def public_data():
     return {"vehicles": VEHICLES, "conditions": CONDITIONS, "packages": PACKAGES, "addons": ADDONS,
-            "premium_includes": sorted(PREMIUM_INCLUDES), "membership": MEMBERSHIP, "deposit": DEPOSIT_DOLLARS}
+            "included_addons": {k: sorted(v) for k, v in INCLUDED_ADDONS.items()}, "membership": MEMBERSHIP, "deposit": DEPOSIT_DOLLARS}

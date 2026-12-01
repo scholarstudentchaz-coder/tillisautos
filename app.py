@@ -57,7 +57,7 @@ def home():
 
 @app.route("/packages")
 def packages():
-    return render_template("packages.html", addons=P.ADDONS, membership=P.MEMBERSHIP, premium_includes=P.PREMIUM_INCLUDES)
+    return render_template("packages.html", addons=P.ADDONS, membership=P.MEMBERSHIP, included_addons=P.INCLUDED_ADDONS, packages_by_id=P.PACKAGES)
 
 
 @app.route("/dealers")

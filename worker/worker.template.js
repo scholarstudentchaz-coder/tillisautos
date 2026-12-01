@@ -60,7 +60,7 @@ function buildSession(b, env, split = true) {
     oneTime.push([`${P.packages[pkg].name} - ${P.vehicles[vehicle]} (${P.conditions[cond].label.toLowerCase()})`,
       r5(P.packages[pkg].prices[vehicle] * P.conditions[cond].mult)]);
     for (const a of Array.isArray(b.addons) ? b.addons : []) {
-      if (P.addons[a] && !(pkg === "premium" && P.premium_includes.includes(a)) && !oneTime.some((l) => l[0] === P.addons[a].name))
+      if (P.addons[a] && !(P.included_addons[pkg] || []).includes(a) && !oneTime.some((l) => l[0] === P.addons[a].name))
         oneTime.push([P.addons[a].name, P.addons[a].price]);
     }
   }

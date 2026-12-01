@@ -53,7 +53,8 @@ const PRICING = {
     "Wax or sealant",
     "Deep interior clean (carpets, seats, vents, crevices)",
     "Leather or vinyl conditioned",
-    "Tire shine and trim dressing"
+    "Tire shine and trim dressing",
+    "Heavy pet hair removal"
    ],
    "prices": {
     "car": 250,
@@ -97,11 +98,16 @@ const PRICING = {
    "price": 60
   }
  },
- "premium_includes": [
-  "engine",
-  "headlight",
-  "pethair"
- ],
+ "included_addons": {
+  "full": [
+   "pethair"
+  ],
+  "premium": [
+   "engine",
+   "headlight",
+   "pethair"
+  ]
+ },
  "membership": {
   "name": "Monthly Maintenance Plan",
   "includes": [
@@ -187,7 +193,7 @@ function buildSession(b, env, split = true) {
     oneTime.push([`${P.packages[pkg].name} - ${P.vehicles[vehicle]} (${P.conditions[cond].label.toLowerCase()})`,
       r5(P.packages[pkg].prices[vehicle] * P.conditions[cond].mult)]);
     for (const a of Array.isArray(b.addons) ? b.addons : []) {
-      if (P.addons[a] && !(pkg === "premium" && P.premium_includes.includes(a)) && !oneTime.some((l) => l[0] === P.addons[a].name))
+      if (P.addons[a] && !(P.included_addons[pkg] || []).includes(a) && !oneTime.some((l) => l[0] === P.addons[a].name))
         oneTime.push([P.addons[a].name, P.addons[a].price]);
     }
   }

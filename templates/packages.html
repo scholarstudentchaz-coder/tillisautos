@@ -13,7 +13,7 @@
 <p class="note">More time and product for dirtier cars. If your car is dirtier than selected, we talk to you before starting.</p>
 
 <h2 style="margin-top:56px">3. Optional add-ons</h2>
-<div class="grid">{% for k,a in addons.items() %}<div class="card"><h3>{{ a.name }}</h3><b class="price">${{ a.price }}</b>{% if k in premium_includes %}<p class="note">Included with Restoration.</p>{% endif %}</div>{% endfor %}</div>
+<div class="grid">{% for k,a in addons.items() %}<div class="card"><h3>{{ a.name }}</h3><b class="price">${{ a.price }}</b>{% set inc = [] %}{% for pid,pk in packages_by_id.items() %}{% if k in included_addons.get(pid, []) %}{% if inc.append(pk.name) %}{% endif %}{% endif %}{% endfor %}{% if inc %}<p class="note">Included with {{ inc|join(' and ') }}.</p>{% endif %}</div>{% endfor %}</div>
 
 <h2 style="margin-top:56px">All prices by vehicle size</h2>
 <div style="overflow-x:auto"><table class="cmp"><tr><th>Package (lightly dirty)</th>{% for v in vehicles.values() %}<th>{{ v }}</th>{% endfor %}</tr>
